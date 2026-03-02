@@ -149,6 +149,14 @@
       "allow_from": [],
       "reply_timeout": 5,
       "reasoning_channel_id": ""
+    },
+    "weapp": {
+      "enabled": false,
+      "app_id": "YOUR_WEAPP_APP_ID",
+      "app_secret": "YOUR_WEAPP_APP_SECRET",
+      "host": "0.0.0.0",
+      "port": 18794,
+      "allow_from": []
     }
   },
   "providers": {

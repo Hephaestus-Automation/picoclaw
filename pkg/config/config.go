@@ -205,6 +205,7 @@ type ChannelsConfig struct {
 	WeCom    WeComConfig    `json:"wecom"`
 	WeComApp WeComAppConfig `json:"wecom_app"`
 	Pico     PicoConfig     `json:"pico"`
+	WeApp    WeAppConfig    `json:"weapp"`
 }
 
 // GroupTriggerConfig controls when the bot responds in group chats.
@@ -371,6 +372,16 @@ type PicoConfig struct {
 	MaxConnections  int                 `json:"max_connections,omitempty"`
 	AllowFrom       FlexibleStringSlice `json:"allow_from"                  env:"PICOCLAW_CHANNELS_PICO_ALLOW_FROM"`
 	Placeholder     PlaceholderConfig   `json:"placeholder,omitempty"`
+}
+
+type WeAppConfig struct {
+	Enabled   bool                `json:"enabled"    env:"PICOCLAW_CHANNELS_WEAPP_ENABLED"`
+	AppID     string              `json:"app_id"     env:"PICOCLAW_CHANNELS_WEAPP_APP_ID"`
+	AppSecret string              `json:"app_secret" env:"PICOCLAW_CHANNELS_WEAPP_APP_SECRET"`
+	Host      string              `json:"host"       env:"PICOCLAW_CHANNELS_WEAPP_HOST"`
+	Port      int                 `json:"port"       env:"PICOCLAW_CHANNELS_WEAPP_PORT"`
+	SkipAuth  bool                `json:"skip_auth"  env:"PICOCLAW_CHANNELS_WEAPP_SKIP_AUTH"` // 跳过登录验证（调试模式）
+	AllowFrom FlexibleStringSlice `json:"allow_from" env:"PICOCLAW_CHANNELS_WEAPP_ALLOW_FROM"`
 }
 
 type HeartbeatConfig struct {

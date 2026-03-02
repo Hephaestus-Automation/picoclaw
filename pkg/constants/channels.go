@@ -1,4 +1,4 @@
-// Package constants provides shared constants across the codebase.
+// Package constants provides shared constants across codebase.
 package constants
 
 // internalChannels defines channels that are used for internal communication
@@ -7,9 +7,10 @@ var internalChannels = map[string]struct{}{
 	"cli":      {},
 	"system":   {},
 	"subagent": {},
+	"weapp":    {}, // 微信小程序：静默压缩消息
 }
 
-// IsInternalChannel returns true if the channel is an internal channel.
+// IsInternalChannel returns true if channel is an internal channel.
 func IsInternalChannel(channel string) bool {
 	_, found := internalChannels[channel]
 	return found

@@ -263,6 +263,20 @@ func (m *Manager) initChannels() error {
 		m.initChannel("pico", "Pico")
 	}
 
+	if m.config.Channels.WeApp.Enabled && (m.config.Channels.WeApp.AppID != "" || m.config.Channels.WeApp.SkipAuth) {
+		logger.DebugC("channels", "Attempting to initialize WeApp channel")
+		weapp, err := NewWeAppChannel(m.config, m.bus)
+		if err != nil {
+			logger.ErrorCF("channels", "Failed to initialize WeApp channel", map[string]any{
+				"error": err.Error(),
+			})
+		} else {
+			m.channels["weapp"] = weapp
+			logger.InfoC("channels", "WeApp channel enabled successfully")
+		}
+	}
+
+
 	logger.InfoCF("channels", "Channel initialization completed", map[string]any{
 		"enabled_channels": len(m.channels),
 	})
